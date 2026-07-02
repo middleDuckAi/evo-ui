@@ -784,8 +784,9 @@ Use that contract before changing resource edit tabs.
 Rules:
 
 - embedded resource screens must not load a full `x-evo::layout` shell;
-- they should not load full evo-ui module assets unless the contract explicitly
-  allows it;
+- they may include `evo::partials.embedded-resource-assets` for scoped atoms,
+  embedded dirty markers and optional Livewire runtime;
+- they should not load full evo-ui module assets;
 - they should not expose `data-evo-ui-root`;
 - they may use `data-evo-resource-embedded` to mark the exception explicitly;
 - local bridge CSS/JS must stay scoped and documented;

@@ -54,7 +54,9 @@ class EvoUIServiceProvider extends ServiceProvider
         $this->publishes([
             $this->root . '/config/evo-ui.php' => config_path('evo-ui.php', true),
             'symlink:' . $this->root . '/resources/css/evo-ui.css' => public_path('assets/modules/evo-ui/evo-ui.css'),
+            'symlink:' . $this->root . '/resources/css/evo-ui-embedded.css' => public_path('assets/modules/evo-ui/evo-ui-embedded.css'),
             'symlink:' . $this->root . '/resources/js/evo-ui.js' => public_path('assets/modules/evo-ui/evo-ui.js'),
+            'symlink:' . $this->root . '/resources/js/evo-ui-embedded.js' => public_path('assets/modules/evo-ui/evo-ui-embedded.js'),
         ], 'evo-ui');
 
         $this->ensureRuntimeAssetsArePublished();
@@ -104,8 +106,18 @@ class EvoUIServiceProvider extends ServiceProvider
         );
 
         $this->ensureRuntimeAsset(
+            $this->root . '/resources/css/evo-ui-embedded.css',
+            public_path('assets/modules/evo-ui/evo-ui-embedded.css')
+        );
+
+        $this->ensureRuntimeAsset(
             $this->root . '/resources/js/evo-ui.js',
             public_path('assets/modules/evo-ui/evo-ui.js')
+        );
+
+        $this->ensureRuntimeAsset(
+            $this->root . '/resources/js/evo-ui-embedded.js',
+            public_path('assets/modules/evo-ui/evo-ui-embedded.js')
         );
 
     }

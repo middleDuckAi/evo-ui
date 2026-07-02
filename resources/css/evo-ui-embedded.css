@@ -1,0 +1,305 @@
+[data-evo-resource-embedded] {
+    --evo-ui-embedded-text: #343a40;
+    --evo-ui-embedded-muted: #6c757d;
+    --evo-ui-embedded-border: #d7dde4;
+    --evo-ui-embedded-border-strong: #bfc8d2;
+    --evo-ui-embedded-surface: #ffffff;
+    --evo-ui-embedded-surface-soft: #f6f8fa;
+    --evo-ui-embedded-control: #ffffff;
+    --evo-ui-embedded-control-hover: #eef5ff;
+    --evo-ui-embedded-primary: #2f78d6;
+    --evo-ui-embedded-primary-soft: #e8f1ff;
+    --evo-ui-embedded-info: #27829d;
+    --evo-ui-embedded-info-soft: #e5f6fb;
+    --evo-ui-embedded-success: #2d8a50;
+    --evo-ui-embedded-success-soft: #e8f6ee;
+    --evo-ui-embedded-warning: #9a6b14;
+    --evo-ui-embedded-warning-soft: #fff4db;
+    --evo-ui-embedded-danger: #c94545;
+    --evo-ui-embedded-danger-soft: #fdeaea;
+    --evo-ui-embedded-focus: rgba(47, 120, 214, 0.2);
+    --evo-ui-embedded-shadow: 0 10px 28px rgba(31, 41, 55, 0.14);
+    color: var(--evo-ui-embedded-text);
+}
+
+[data-evo-resource-embedded],
+[data-evo-resource-embedded] *,
+[data-evo-resource-embedded] *::before,
+[data-evo-resource-embedded] *::after {
+    box-sizing: border-box;
+}
+
+[data-evo-resource-embedded] .evo-ui-embedded-surface {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    padding: 14px 16px 18px;
+    background: var(--evo-ui-embedded-surface);
+}
+
+[data-evo-resource-embedded] .evo-ui-card {
+    min-width: 0;
+    border: 1px solid var(--evo-ui-embedded-border);
+    border-radius: 6px;
+    background: var(--evo-ui-embedded-surface);
+}
+
+[data-evo-resource-embedded] .evo-ui-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--evo-ui-embedded-border);
+}
+
+[data-evo-resource-embedded] .evo-ui-card__label {
+    color: var(--evo-ui-embedded-muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+[data-evo-resource-embedded] .evo-ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 11px;
+    border: 1px solid var(--evo-ui-embedded-border-strong);
+    border-radius: 5px;
+    color: var(--evo-ui-embedded-text);
+    background: var(--evo-ui-embedded-control);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+}
+
+[data-evo-resource-embedded] .evo-ui-btn:hover,
+[data-evo-resource-embedded] .evo-ui-btn:focus-visible {
+    border-color: var(--evo-ui-embedded-primary);
+    background: var(--evo-ui-embedded-control-hover);
+    color: var(--evo-ui-embedded-primary);
+    outline: 0;
+}
+
+[data-evo-resource-embedded] .evo-ui-btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--evo-ui-embedded-focus);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn:disabled,
+[data-evo-resource-embedded] .evo-ui-btn.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--icon {
+    width: 34px;
+    min-width: 34px;
+    padding: 0;
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--primary {
+    color: var(--evo-ui-embedded-primary);
+    background: var(--evo-ui-embedded-primary-soft);
+    border-color: var(--evo-ui-embedded-primary);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--info {
+    color: var(--evo-ui-embedded-info);
+    background: var(--evo-ui-embedded-info-soft);
+    border-color: var(--evo-ui-embedded-info);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--success {
+    color: var(--evo-ui-embedded-success);
+    background: var(--evo-ui-embedded-success-soft);
+    border-color: var(--evo-ui-embedded-success);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--warning {
+    color: var(--evo-ui-embedded-warning);
+    background: var(--evo-ui-embedded-warning-soft);
+    border-color: var(--evo-ui-embedded-warning);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--danger {
+    color: var(--evo-ui-embedded-danger);
+    background: var(--evo-ui-embedded-danger-soft);
+    border-color: var(--evo-ui-embedded-danger);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--filled {
+    border-color: transparent;
+    color: #ffffff;
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--filled.evo-ui-btn--primary {
+    background: var(--evo-ui-embedded-primary);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--filled.evo-ui-btn--info {
+    background: var(--evo-ui-embedded-info);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--filled.evo-ui-btn--success {
+    background: var(--evo-ui-embedded-success);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--filled.evo-ui-btn--warning {
+    background: var(--evo-ui-embedded-warning);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn--filled.evo-ui-btn--danger {
+    background: var(--evo-ui-embedded-danger);
+}
+
+[data-evo-resource-embedded] .evo-ui-btn__icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+}
+
+[data-evo-resource-embedded] .evo-ui-input,
+[data-evo-resource-embedded] .evo-ui-textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    border: 1px solid var(--evo-ui-embedded-border-strong);
+    border-radius: 5px;
+    color: var(--evo-ui-embedded-text);
+    background: var(--evo-ui-embedded-control);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.35;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+[data-evo-resource-embedded] .evo-ui-input {
+    padding: 0 9px;
+}
+
+[data-evo-resource-embedded] input[type="file"].evo-ui-input {
+    height: auto;
+    padding: 6px;
+    background: var(--evo-ui-embedded-surface-soft);
+}
+
+[data-evo-resource-embedded] input[type="file"].evo-ui-input::file-selector-button {
+    min-height: 24px;
+    margin: 0 10px 0 0;
+    border: 1px solid var(--evo-ui-embedded-border-strong);
+    border-radius: 4px;
+    color: var(--evo-ui-embedded-text);
+    background: var(--evo-ui-embedded-control);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+[data-evo-resource-embedded] .evo-ui-textarea {
+    min-height: 82px;
+    padding: 8px 9px;
+    resize: vertical;
+}
+
+[data-evo-resource-embedded] .evo-ui-input:focus,
+[data-evo-resource-embedded] .evo-ui-textarea:focus {
+    border-color: var(--evo-ui-embedded-primary);
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--evo-ui-embedded-focus);
+}
+
+[data-evo-resource-embedded] .evo-ui-input::placeholder,
+[data-evo-resource-embedded] .evo-ui-textarea::placeholder {
+    color: #7c8794;
+    opacity: 1;
+}
+
+[data-evo-resource-embedded] .evo-ui-field {
+    display: grid;
+    grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+    gap: 6px 10px;
+    align-items: start;
+    min-width: 0;
+}
+
+[data-evo-resource-embedded] .evo-ui-field__label {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--evo-ui-embedded-muted);
+    font-size: 13px;
+    font-weight: 650;
+    text-align: right;
+}
+
+[data-evo-resource-embedded] .evo-ui-field__hint {
+    grid-column: 2;
+    color: var(--evo-ui-embedded-muted);
+    font-size: 12px;
+}
+
+[data-evo-resource-embedded] .evo-ui-field__error {
+    grid-column: 2;
+    color: var(--evo-ui-embedded-danger);
+    font-size: 12px;
+}
+
+[data-evo-resource-embedded] .evo-ui-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(22, 28, 36, 0.45);
+}
+
+[data-evo-resource-embedded] .evo-ui-modal__panel {
+    width: min(720px, 100%);
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    border: 1px solid var(--evo-ui-embedded-border);
+    border-radius: 6px;
+    background: var(--evo-ui-embedded-surface);
+    box-shadow: var(--evo-ui-embedded-shadow);
+}
+
+[data-evo-resource-embedded] .evo-ui-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 760px) {
+    [data-evo-resource-embedded] .evo-ui-field {
+        grid-template-columns: 1fr;
+    }
+
+    [data-evo-resource-embedded] .evo-ui-field__label {
+        justify-content: flex-start;
+        min-height: 0;
+        text-align: left;
+    }
+
+    [data-evo-resource-embedded] .evo-ui-field__hint,
+    [data-evo-resource-embedded] .evo-ui-field__error {
+        grid-column: 1;
+    }
+}

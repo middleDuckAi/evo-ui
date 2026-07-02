@@ -249,10 +249,10 @@
 
 .evo-ui-issue-workspace {
     --evo-ui-issue-workspace-height: calc(100dvh - 8px);
-    --evo-ui-issue-page-title-font-size: 21px;
-    --evo-ui-issue-title-font-size: 15px;
-    --evo-ui-issue-list-title-font-size: 14px;
-    --evo-ui-issue-body-font-size: 13px;
+    --evo-ui-issue-page-title-font-size: 20px;
+    --evo-ui-issue-title-font-size: 14px;
+    --evo-ui-issue-list-title-font-size: 13px;
+    --evo-ui-issue-body-font-size: 12px;
     --evo-ui-issue-detail-title-font-size: 19px;
     --evo-ui-issue-detail-body-font-size: 15px;
     position: relative;

@@ -744,6 +744,7 @@ evo_ui_group('documentation', function (): void {
             'render `x-evo::layout`' => 'Embedded resource tabs must not render the full evo-ui layout.',
             'include `evo::partials.assets` as a full manager shell' => 'Embedded resource tabs must not include full shell assets.',
             'expose `data-evo-ui-root`' => 'Embedded resource tabs must not expose the full root marker.',
+            '`evo::partials.embedded-resource-assets`' => 'Contract must document the resource-safe asset partial.',
             'data-evo-resource-embedded' => 'Contract must define the explicit embedded resource marker.',
             'scoped bridge JavaScript' => 'Contract must keep resource bridge JS scoped.',
             'same payload names as before' => 'Contract must preserve resource submit payloads.',
@@ -847,6 +848,53 @@ evo_ui_group('assets', function (): void {
         evo_ui_assert_contains('LivewireAssets::scripts()', $assets, 'Asset partial must include Livewire scripts through the manager-safe shim.');
     });
 
+    evo_ui_test('embedded resource asset partial loads scoped runtime without full shell assets', function (): void {
+        $partial = evo_ui_read('views/partials/embedded-resource-assets.blade.php');
+        $css = evo_ui_read('resources/css/evo-ui-embedded.css');
+        $js = evo_ui_read('resources/js/evo-ui-embedded.js');
+
+        foreach ([
+            'evo-ui-embedded.css?v=' => 'Embedded partial must load scoped embedded CSS.',
+            'evo-ui-embedded.js?v=' => 'Embedded partial must load scoped embedded JS.',
+            'data-evo-resource-embedded-assets' => 'Embedded partial must expose a stable asset marker.',
+            '@livewireStyles' => 'Embedded partial must include Livewire styles when enabled.',
+            'LivewireAssets::scripts()' => 'Embedded partial must include Livewire scripts through the manager-safe shim.',
+        ] as $marker => $message) {
+            evo_ui_assert_contains($marker, $partial, $message);
+        }
+
+        foreach ([
+            'evo-ui.css?v=',
+            'evo-ui.js?v=',
+            'window.EvoUI.config',
+            'data-evo-ui-root',
+        ] as $forbidden) {
+            evo_ui_assert_not_contains($forbidden, $partial, 'Embedded partial must not include full shell marker: ' . $forbidden);
+        }
+
+        foreach ([
+            '[data-evo-resource-embedded] .evo-ui-btn',
+            '[data-evo-resource-embedded] .evo-ui-input',
+            '[data-evo-resource-embedded] .evo-ui-card',
+            '[data-evo-resource-embedded] .evo-ui-field',
+            '[data-evo-resource-embedded] .evo-ui-modal',
+        ] as $marker) {
+            evo_ui_assert_contains($marker, $css, 'Embedded CSS must scope atom styling: ' . $marker);
+        }
+
+        foreach ([
+            'window.EvoUI.embeddedResource',
+            'data-evo-resource-dirty-input',
+            'data-evo-resource-dirty-action',
+            'window.documentDirty = true',
+        ] as $marker) {
+            evo_ui_assert_contains($marker, $js, 'Embedded JS must expose resource dirty bridge marker: ' . $marker);
+        }
+
+        evo_ui_assert_not_contains("\n.evo-ui-btn {", $css, 'Embedded CSS must not style buttons globally.');
+        evo_ui_assert_not_contains("\n.evo-ui-input {", $css, 'Embedded CSS must not style inputs globally.');
+    });
+
     evo_ui_test('livewire assets use manager-scoped routes without PATH_INFO', function (): void {
         $assets = evo_ui_read('src/Support/LivewireAssets.php');
         $endpoint = evo_ui_read('src/Support/LivewireManagerEndpoint.php');
@@ -872,7 +920,9 @@ evo_ui_group('assets', function (): void {
         $provider = evo_ui_read('src/EvoUIServiceProvider.php');
 
         evo_ui_assert_contains("'symlink:' . \$this->root . '/resources/css/evo-ui.css'", $provider, 'EvoUI CSS must be published through the symlink-aware vendor:publish mechanism.');
+        evo_ui_assert_contains("'symlink:' . \$this->root . '/resources/css/evo-ui-embedded.css'", $provider, 'Embedded EvoUI CSS must be published through the symlink-aware vendor:publish mechanism.');
         evo_ui_assert_contains("'symlink:' . \$this->root . '/resources/js/evo-ui.js'", $provider, 'EvoUI JS must be published through the symlink-aware vendor:publish mechanism.');
+        evo_ui_assert_contains("'symlink:' . \$this->root . '/resources/js/evo-ui-embedded.js'", $provider, 'Embedded EvoUI JS must be published through the symlink-aware vendor:publish mechanism.');
         evo_ui_assert_contains("config/evo-ui.php' => config_path('evo-ui.php', true)", $provider, 'Config publishing must remain copy-based.');
         evo_ui_assert_contains('$this->ensureRuntimeAssetsArePublished();', $provider, 'Provider must self-publish runtime assets when EvoUI is installed as a dependency.');
         evo_ui_assert_contains('protected function ensureRuntimeAsset(string $source, string $target): void', $provider, 'Provider must own an idempotent runtime asset publisher.');

@@ -23,10 +23,13 @@ Evolution manager owns:
 - legacy editor globals such as `tinymce`, `CodeMirror` and `myCodeMirrors`;
 - manager pickers for resources, files, images and template variables.
 
-`evo-ui` owns only reusable atoms that can safely live inside that host:
+`evo-ui` owns only reusable atoms and embedded runtime pieces that can safely
+live inside that host:
 
 - button/icon/badge visual atoms;
-- scoped field/help/error styling when the host already loads it;
+- scoped field/help/error styling through `evo::partials.embedded-resource-assets`;
+- optional Livewire styles/scripts for embedded Livewire islands through the same
+  resource-safe partial;
 - editor/media sync helpers that do not replace the resource form;
 - small bridge markers such as `data-evo-resource-embedded`;
 - documentation and tests for the exception.
@@ -49,6 +52,8 @@ Embedded resource tabs may use:
 - legacy resource tab markup required by Evolution manager;
 - `x-evo::icon`, `.evo-ui-btn`, `.evo-ui-row-action`, `.evo-ui-badge` and
   similarly small atoms;
+- `evo::partials.embedded-resource-assets` for scoped atom styles, embedded
+  dirty markers, and optional Livewire runtime;
 - scoped data markers such as `data-slang-resource-action`,
   `data-sseo-resource-fields` and `data-evo-resource-embedded`;
 - local bridge CSS/JS when it is scoped to the resource tab and has a follow-up
@@ -61,6 +66,7 @@ Embedded resource tabs must not:
 - render `x-evo::layout`;
 - include `evo::partials.assets` as a full manager shell;
 - expose `data-evo-ui-root`;
+- include full `evo-ui.css` or `evo-ui.js` through the embedded boundary;
 - load Bootstrap/CDN/jQuery/manager shell bundles for an evo-ui-owned primitive;
 - create a second form around the core resource edit form;
 - replace core resource payload names with evo-ui package-owned names;
